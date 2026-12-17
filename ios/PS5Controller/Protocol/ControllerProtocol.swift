@@ -8,9 +8,9 @@ enum ProtocolConstants {
     static let usbTcpPort: UInt16 = 51789
     static let bonjourServiceType = "_ps5ctrl._udp"
 
-    static let bleServiceUUID = "DS5B0001-5A5A-4E6D-B001-000000000001"
-    static let bleInputCharUUID = "DS5B0002-5A5A-4E6D-B001-000000000001"
-    static let bleHapticCharUUID = "DS5B0003-5A5A-4E6D-B001-000000000001"
+    static let bleServiceUUID = "D55B0001-5A5A-4E6D-B001-000000000001"
+    static let bleInputCharUUID = "D55B0002-5A5A-4E6D-B001-000000000001"
+    static let bleHapticCharUUID = "D55B0003-5A5A-4E6D-B001-000000000001"
 }
 
 enum WireMessageType: UInt8 {
