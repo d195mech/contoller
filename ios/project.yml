@@ -1,0 +1,25 @@
+name: PS5Controller
+options:
+  bundleIdPrefix: com.ps5controller
+  deploymentTarget:
+    iOS: "16.0"
+  xcodeVersion: "15.0"
+settings:
+  base:
+    SWIFT_VERSION: "5.9"
+    TARGETED_DEVICE_FAMILY: "1"
+    SUPPORTS_MACCATALYST: false
+targets:
+  PS5Controller:
+    type: application
+    platform: iOS
+    sources:
+      - path: PS5Controller
+    info:
+      path: PS5Controller/Info.plist
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.ps5controller.app
+        INFOPLIST_FILE: PS5Controller/Info.plist
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        UI_USER_INTERFACE_STYLE: Dark

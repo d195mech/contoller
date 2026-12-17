@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="PS5 Pad" />
+  <meta name="theme-color" content="#0b0d14" />
+  <title>PS5 Controller — PC Bridge</title>
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+  <link rel="apple-touch-icon" href="/icon.svg" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div id="rotate-overlay" class="rotate-overlay">
+    <div class="rotate-card">
+      <div class="rotate-icon">📱↻</div>
+      <h2>Rotate iPhone to Landscape</h2>
+      <p>Hold your phone sideways for the full-screen PS5 DualSense controller layout.</p>
+      <button id="dismiss-rotate-btn" class="pill-btn">Continue Anyway</button>
+    </div>
+  </div>
+
+  <main id="controller-shell" class="controller-shell">
+    <!-- Top Row: Shoulders + HUD -->
+    <header class="top-row">
+      <div class="shoulder-group">
+        <div id="btn-l2" class="trigger-pad" data-trigger="l2">
+          <div class="trigger-fill" id="fill-l2"></div>
+          <span class="trigger-label">L2 <small id="pct-l2"></small></span>
+        </div>
+        <button id="btn-l1" class="bumper-btn" data-bit="8">L1</button>
+      </div>
+
+      <div class="hud-bar">
+        <div class="hud-pill" id="conn-pill">
+          <span class="status-dot" id="status-dot"></span>
+          <span id="conn-text">Connecting...</span>
+          <span id="rtt-text" class="rtt-text"></span>
+        </div>
+
+        <div class="hud-pill vib-pill" title="Live PC Game Vibration Telemetry">
+          <span class="vib-icon" id="vib-icon">〰</span>
+          <div class="motor-meter">
+            <span>L</span>
+            <div class="meter-track"><div class="meter-fill large" id="meter-large"></div></div>
+          </div>
+          <div class="motor-meter">
+            <span>R</span>
+            <div class="meter-track"><div class="meter-fill small" id="meter-small"></div></div>
+          </div>
+        </div>
+
+        <button id="audio-haptic-btn" class="icon-btn" title="Toggle WebAudio Road Rumble">🔊</button>
+        <button id="fullscreen-btn" class="icon-btn" title="Fullscreen">⛶</button>
+        <button id="settings-btn" class="icon-btn" title="Settings & Info">⚙</button>
+      </div>
+
+      <div class="shoulder-group">
+        <button id="btn-r1" class="bumper-btn" data-bit="9">R1</button>
+        <div id="btn-r2" class="trigger-pad" data-trigger="r2">
+          <div class="trigger-fill" id="fill-r2"></div>
+          <span class="trigger-label">R2 <small id="pct-r2"></small></span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Ergonomic DualSense Face -->
+    <section class="face-row">
+      <!-- Left Cluster: D-Pad + Left Stick -->
+      <div class="side-cluster">
+        <div id="dpad" class="dpad" aria-label="D-Pad">
+          <div class="dpad-arm dpad-up" data-dpad="up">▲</div>
+          <div class="dpad-arm dpad-down" data-dpad="down">▼</div>
+          <div class="dpad-arm dpad-left" data-dpad="left">◀</div>
+          <div class="dpad-arm dpad-right" data-dpad="right">▶</div>
+          <div class="dpad-center"></div>
+        </div>
+
+        <div class="stick-wrap">
+          <div id="stick-left" class="stick-socket" data-stick="left">
+            <div id="knob-left" class="stick-knob"></div>
+          </div>
+          <button class="stick-click-btn" data-bit="10">L3</button>
+        </div>
+      </div>
+
+      <!-- Center Cluster: Create / Touchpad / Options / PS -->
+      <div class="center-cluster">
+        <div class="touchpad-row">
+          <div class="oval-wrap">
+            <button class="oval-btn" data-bit="12" aria-label="Create"></button>
+            <span>CREATE</span>
+          </div>
+
+          <div id="touchpad" class="touchpad">
+            <span class="touchpad-hint">TOUCHPAD</span>
+            <div id="touch-dot" class="touch-dot"></div>
+          </div>
+
+          <div class="oval-wrap">
+            <button class="oval-btn" data-bit="13" aria-label="Options"></button>
+            <span>OPTIONS</span>
+          </div>
+        </div>
+
+        <button class="ps-home-btn" data-bit="14" aria-label="PS Button">PS</button>
+      </div>
+
+      <!-- Right Cluster: Face Buttons + Right Stick -->
+      <div class="side-cluster">
+        <div class="face-buttons">
+          <button class="ps-btn btn-triangle" data-bit="3">△</button>
+          <button class="ps-btn btn-square" data-bit="2">□</button>
+          <button class="ps-btn btn-circle" data-bit="1">○</button>
+          <button class="ps-btn btn-cross" data-bit="0">✕</button>
+        </div>
+
+        <div class="stick-wrap">
+          <div id="stick-right" class="stick-socket" data-stick="right">
+            <div id="knob-right" class="stick-knob"></div>
+          </div>
+          <button class="stick-click-btn" data-bit="11">R3</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Settings Modal -->
+  <div id="settings-modal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>PS5 Web Controller Settings</h3>
+        <button id="close-settings-btn" class="icon-btn">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="setting-row">
+          <div>
+            <strong>WebSocket Status</strong>
+            <div id="modal-ws-status" class="muted">Connecting...</div>
+          </div>
+          <button id="reconnect-btn" class="pill-btn">Reconnect</button>
+        </div>
+
+        <div class="setting-row">
+          <div>
+            <strong>WebAudio Sub-Bass Road Rumble</strong>
+            <div class="muted">Plays low-frequency engine/road buzz through speaker when PC game vibrates (useful on iPhone Safari since iOS blocks <code>navigator.vibrate</code>).</div>
+          </div>
+          <input type="checkbox" id="toggle-audio-rumble" checked />
+        </div>
+
+        <div class="setting-row">
+          <div>
+            <strong>Browser Hardware Vibration (<code>navigator.vibrate</code>)</strong>
+            <div id="vibrate-support-note" class="muted">Checking browser support...</div>
+          </div>
+          <input type="checkbox" id="toggle-web-vibrate" checked />
+        </div>
+
+        <div class="setting-row column">
+          <label for="deadzone-range"><strong>Stick Deadzone: <span id="deadzone-val">6%</span></strong></label>
+          <input type="range" id="deadzone-range" min="0" max="20" value="6" />
+        </div>
+
+        <div class="tip-box">
+          <strong>Tip for Brave / Safari on iPhone &amp; USB Mode:</strong><br/>
+          • In <strong>Brave</strong> on iPhone: if iOS asks to allow <strong>Local Network</strong> access, tap <strong>Allow</strong>. (In Safari, you can also use Share → <strong>Add to Home Screen</strong> for full-screen.)<br/>
+          • For ultra-low-latency USB cable play without Wi-Fi, turn on iPhone <strong>Personal Hotspot (USB Only)</strong> via cable and open the PC URL shown on your Windows dashboard.<br/>
+          • Because all iPhone browsers (Brave, Safari, Chrome) use Apple WebKit, <code>navigator.vibrate</code> is blocked by iOS — use <strong>WebAudio Road Rumble</strong> here, or build the <code>ios/</code> project with our free GitHub Actions workflow and sideload via Sideloadly/AltStore for real Taptic Engine <code>CoreHaptics</code>!
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

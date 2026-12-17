@@ -1,0 +1,542 @@
+:root {
+  --bg-top: #090b12;
+  --bg-bottom: #121726;
+  --shell: #171c2b;
+  --btn-bg: #1e2436;
+  --btn-active: #2e3956;
+  --border: rgba(255, 255, 255, 0.14);
+  --lightbar: #0070ff;
+  --tri: #40e09a;
+  --cir: #ff5964;
+  --cro: #56a8ff;
+  --squ: #e57bff;
+}
+
+* {
+  box-sizing: border-box;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  position: fixed;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+  touch-action: none;
+  background: linear-gradient(180deg, var(--bg-top), var(--bg-bottom));
+  color: #f3f6fc;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+.controller-shell {
+  width: 100%;
+  height: 100%;
+  padding: max(8px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(10px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: radial-gradient(circle at 50% 45%, rgba(0, 112, 255, 0.08), transparent 65%);
+}
+
+/* Top Shoulder + HUD Row */
+.top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.shoulder-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.bumper-btn {
+  width: 64px;
+  height: 36px;
+  border-radius: 10px;
+  border: 1.4px solid var(--border);
+  background: var(--btn-bg);
+  color: #fff;
+  font-weight: 700;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.bumper-btn.active {
+  background: var(--lightbar);
+  border-color: #fff;
+  transform: scale(0.95);
+}
+
+.trigger-pad {
+  position: relative;
+  width: 92px;
+  height: 38px;
+  border-radius: 12px;
+  border: 1.4px solid var(--border);
+  background: var(--btn-bg);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.trigger-pad.active {
+  border-color: var(--lightbar);
+}
+
+.trigger-fill {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 0%;
+  background: rgba(0, 112, 255, 0.65);
+  pointer-events: none;
+}
+
+.trigger-label {
+  position: relative;
+  z-index: 1;
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.hud-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: nowrap;
+}
+
+.hud-pill {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(0, 0, 0, 0.45);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 5px 10px;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #f59e0b;
+}
+
+.status-dot.connected {
+  background: #22c55e;
+  box-shadow: 0 0 8px #22c55e;
+}
+
+.rtt-text {
+  color: #4ade80;
+  font-family: ui-monospace, SFMono-Regular, monospace;
+  font-size: 10px;
+}
+
+.motor-meter {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 9px;
+  font-family: ui-monospace, monospace;
+}
+
+.meter-track {
+  width: 26px;
+  height: 6px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+}
+
+.meter-fill {
+  height: 100%;
+  width: 0%;
+  transition: width 35ms linear;
+}
+
+.meter-fill.large { background: #3b82f6; }
+.meter-fill.small { background: #06b6d4; }
+
+.vib-icon.active {
+  color: #22d3ee;
+  text-shadow: 0 0 8px #22d3ee;
+}
+
+.icon-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: rgba(0, 0, 0, 0.45);
+  color: #f3f6fc;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.icon-btn.active {
+  border-color: #22d3ee;
+  color: #22d3ee;
+}
+
+/* Main Ergonomic Face */
+.face-row {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 4px 8px;
+}
+
+.side-cluster {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+/* D-Pad */
+.dpad {
+  position: relative;
+  width: 124px;
+  height: 124px;
+  border-radius: 50%;
+  background: rgba(15, 18, 28, 0.85);
+  border: 1.2px solid var(--border);
+}
+
+.dpad-arm {
+  position: absolute;
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  background: var(--btn-bg);
+  border: 1.2px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.dpad-arm.active {
+  background: var(--lightbar);
+  border-color: #fff;
+  color: #fff;
+}
+
+.dpad-up { top: 8px; left: 45px; }
+.dpad-down { bottom: 8px; left: 45px; }
+.dpad-left { left: 8px; top: 45px; }
+.dpad-right { right: 8px; top: 45px; }
+
+.dpad-center {
+  position: absolute;
+  left: 51px;
+  top: 51px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+/* Analog Sticks */
+.stick-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.stick-socket {
+  position: relative;
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #06080d 18%, #141927 100%);
+  border: 1.4px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.stick-socket.active {
+  border-color: var(--lightbar);
+  box-shadow: 0 0 14px rgba(0, 112, 255, 0.35);
+}
+
+.stick-knob {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #353c52, #181c28);
+  border: 1.5px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.65);
+  pointer-events: none;
+}
+
+.stick-click-btn {
+  padding: 3px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--btn-bg);
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.stick-click-btn.active {
+  background: var(--lightbar);
+  color: #fff;
+}
+
+/* Center Touchpad & System Buttons */
+.center-cluster {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.touchpad-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.oval-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  font-size: 8px;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.oval-btn {
+  width: 22px;
+  height: 34px;
+  border-radius: 999px;
+  border: 1.2px solid var(--border);
+  background: var(--btn-bg);
+}
+
+.oval-btn.active {
+  background: var(--lightbar);
+}
+
+.touchpad {
+  position: relative;
+  width: 164px;
+  height: 82px;
+  border-radius: 16px;
+  background: linear-gradient(180deg, #212738, #141824);
+  border: 2px solid var(--lightbar);
+  box-shadow: 0 0 14px rgba(0, 112, 255, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.touchpad-hint {
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: rgba(255, 255, 255, 0.25);
+  pointer-events: none;
+}
+
+.touch-dot {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: rgba(56, 189, 248, 0.65);
+  transform: translate(-50%, -50%);
+  display: none;
+  pointer-events: none;
+}
+
+.ps-home-btn {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1.4px solid var(--border);
+  background: var(--btn-bg);
+  color: #fff;
+  font-weight: 800;
+  font-size: 12px;
+}
+
+.ps-home-btn.active {
+  background: var(--lightbar);
+}
+
+/* Face Buttons */
+.face-buttons {
+  position: relative;
+  width: 138px;
+  height: 138px;
+  border-radius: 50%;
+  background: rgba(15, 18, 28, 0.72);
+  border: 1px solid var(--border);
+}
+
+.ps-btn {
+  position: absolute;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1.4px solid var(--border);
+  background: linear-gradient(145deg, #20273a, #131724);
+  font-size: 20px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-triangle { top: 6px; left: 47px; color: var(--tri); }
+.btn-cross    { bottom: 6px; left: 47px; color: var(--cro); }
+.btn-square   { left: 6px; top: 47px; color: var(--squ); }
+.btn-circle   { right: 6px; top: 47px; color: var(--cir); }
+
+.ps-btn.active {
+  transform: scale(0.91);
+  color: #fff;
+}
+.btn-triangle.active { background: rgba(64, 224, 154, 0.45); border-color: var(--tri); }
+.btn-cross.active    { background: rgba(86, 168, 255, 0.45); border-color: var(--cro); }
+.btn-square.active   { background: rgba(229, 123, 255, 0.45); border-color: var(--squ); }
+.btn-circle.active   { background: rgba(255, 89, 100, 0.45); border-color: var(--cir); }
+
+/* Rotate Hint & Modal */
+.rotate-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  background: rgba(9, 11, 18, 0.94);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+@media (orientation: portrait) {
+  .rotate-overlay:not(.dismissed) {
+    display: flex;
+  }
+}
+
+.rotate-card, .modal-card {
+  max-width: 440px;
+  width: 100%;
+  background: #161b28;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 20px;
+  text-align: center;
+}
+
+.rotate-icon {
+  font-size: 38px;
+  margin-bottom: 8px;
+}
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: rgba(0, 0, 0, 0.72);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.modal-backdrop.hidden {
+  display: none;
+}
+
+.modal-card {
+  text-align: left;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.modal-header h3 { margin: 0; }
+
+.modal-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.setting-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px;
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 10px;
+  font-size: 13px;
+}
+
+.setting-row.column {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.muted {
+  color: #9ca3af;
+  font-size: 11px;
+  margin-top: 2px;
+}
+
+.tip-box {
+  background: rgba(0, 112, 255, 0.12);
+  border: 1px solid rgba(0, 112, 255, 0.35);
+  border-radius: 10px;
+  padding: 10px;
+  font-size: 11.5px;
+  line-height: 1.45;
+}
+
+.pill-btn {
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--lightbar);
+  background: var(--lightbar);
+  color: #fff;
+  font-weight: 700;
+  font-size: 12px;
+}
